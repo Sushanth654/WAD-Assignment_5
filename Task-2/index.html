@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz</title>
+</head>
+<body>
+    <h1>Interactive Quiz</h1>
+    <h3>What is the short form of Web Application and Development?</h3>
+    <form>
+        <input type="text" id="answer" placeholder="Enter your answer here">
+    </form>
+    <button onclick="checkAnswer()">Submit</button>
+    <script>
+        function checkAnswer() {
+            var a = document.getElementById("answer").value;
+            if (a.toLowerCase() == "wad"){
+                alert("Correct Answer");
+            } 
+            else{
+                alert("Wrong Answer");
+            }
+        }
+    </script>
+</body>
+</html>

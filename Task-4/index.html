@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign-In</title>
+</head>
+<body>
+    <form onsubmit="return validateForm()">
+        <input type="text" id="username" placeholder="Name"/><br><br>
+        <input type="text" id="email" placeholder="Email"/><br><br>
+        <input type="password" id="password" placeholder="Password"/><br><br>
+        <input type="text" id="phone" placeholder="Phone Number"/><br><br>
+        <input type="date" id="dob"/><br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <script>
+        function validateForm() {
+            var username = document.getElementById("username").value;
+            var email = document.getElementById("email").value;
+            var password = document.getElementById("password").value;
+            var phone = document.getElementById("phone").value;
+            var dob = document.getElementById("dob").value;
+            var nameCondition = /^[a-zA-Z]{3,}$/;
+            var emailCondition = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+            var passwordCondition = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}$/
+            var phoneCondition = /^[0-9]{10}$/;
+            if(!nameCondition.test(username)){
+                alert("Invalid Username");
+                return false;
+            }
+            else if (!emailCondition.test(email)){
+                alert("Invalid Email");
+                return false;
+            }
+            else if(!passwordCondition.test(password)){
+                alert("Invalid Password");
+                return false;
+            }
+            else if(!phoneCondition.test(phone)){
+                alert("Invalid Phone Number");
+                return false;
+            }
+            else{
+                alert("Form Submitted Successfully");
+                return true;
+            }
+        }
+    </script>
+</body>
+</html>
